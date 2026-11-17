@@ -6,7 +6,7 @@
     <meta name="author" content="Jungwoo Kim">
     <meta
       name="description"
-      content="Jungwoo Kim is a M.S./Ph.D. student at Yonsei University researching generative AI, responsible AI, and multimodal compression."
+      content="Jungwoo Kim is a Ph.D. student at Yonsei University researching generative AI, responsible AI, and multimodal compression."
     >
     <meta name="theme-color" content="#ffffff">
     <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script type="module" src="script.js"></script>
   </head>
@@ -33,7 +33,7 @@
     <header class="site-header">
       <nav class="navbar container" aria-label="Primary navigation">
         <a class="site-title" href="#about" aria-label="Jungwoo Kim, home">
-          <strong>Jungwoo</strong> Kim
+          Jungwoo Kim
         </a>
 
         <button
@@ -49,7 +49,6 @@
         <div class="site-menu" id="site-menu">
           <a class="nav-link is-active" href="#about">About</a>
           <a class="nav-link" href="#publications">Publications</a>
-          <a class="nav-link" href="#projects">Projects</a>
           <a class="nav-link" href="#talks-and-demos">Talks</a>
           <a class="nav-link" href="#awards">Awards</a>
           <a class="nav-link" href="#teaching">Teaching</a>
@@ -173,7 +172,7 @@
             <div class="timeline-date">2025.03. — Present</div>
             <div>
               <h3>Yonsei University</h3>
-              <p>M.S./Ph.D. Student in the School of Integrated Technology</p>
+              <p>Ph.D. Student in the School of Integrated Technology</p>
             </div>
           </article>
           <article class="timeline-item">
@@ -187,62 +186,25 @@
       </section>
 
       <section class="page-section" id="publications" aria-labelledby="publications-title">
-        <div class="section-heading with-note">
-          <div>
-            <h2 id="publications-title">Publications</h2>
-            <!-- <p>Research papers in reverse chronological order.</p> -->
-          </div>
-          <p class="author-note co-first-note" id="co-first-note" hidden>
-            <span aria-hidden="true">*</span> Equal contribution
-          </p>
+        <div class="section-heading">
+          <h2 id="publications-title">Publications</h2>
         </div>
+
+        <div class="publication-filters" role="group" aria-label="Filter publications by type">
+          <button type="button" data-publication-type="all" aria-pressed="true">All</button>
+          <button type="button" data-publication-type="conference" aria-pressed="false">Conference</button>
+          <button type="button" data-publication-type="journal" aria-pressed="false">Journal</button>
+          <button type="button" data-publication-type="workshop" aria-pressed="false">Workshop</button>
+          <button type="button" data-publication-type="preprint" aria-pressed="false">Preprint</button>
+          <button type="button" data-publication-type="under-review" aria-pressed="false">Under Review</button>
+        </div>
+
+        <p class="author-note">
+          <span><sup>*</sup> equal contribution</span>
+        </p>
 
         <div class="publications-list" id="publication-list" aria-live="polite">
           <noscript>Please enable JavaScript to view the publication list.</noscript>
-        </div>
-      </section>
-
-      <section class="page-section" id="projects" aria-labelledby="projects-title">
-        <div class="section-heading with-note">
-          <div>
-            <h2 id="projects-title">Projects</h2>
-            <p>Selected collaborative and applied research.</p>
-          </div>
-        </div>
-
-        <div class="project-grid">
-          <article class="project-card">
-            <div class="project-image"><img src="images/skt.png" alt="RGB-LiDAR token communication illustration" loading="lazy"></div>
-            <div class="project-body">
-              <p class="project-period">Mar 2026 — Present</p>
-              <h3>Context-Aware Semantic Communication</h3>
-              <p>Designing multimodal semantic source encoders with cross-attention fusion for context-aware wireless semantic communication.</p>
-              <p class="project-partners"><strong>Partners:</strong> SK Telecom, <a href="http://cbchae.yonsei.ac.kr/">Yonsei INL</a></p>
-              <div class="tag-list"><span>Multimodal Compression</span><span>Semantic Communication</span></div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-image"><img src="images/petnow.png" alt="PetNow logo" loading="lazy"></div>
-            <div class="project-body">
-              <p class="project-period">Aug 2024 — Dec 2024</p>
-              <h3>Monocular Dog Body Length Estimation</h3>
-              <p>Combined pose and depth estimation for 2D-to-3D body measurement using camera intrinsic parameters.</p>
-              <p class="project-partners"><strong>Partners:</strong> <a href="https://www.petnow.io/ko">PetNow</a>, Seoul AI Hub, <a href="https://dslab-with.github.io/web/">Yonsei DSL</a></p>
-              <div class="tag-list"><span>Computer Vision</span><span>3D Vision</span></div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-image"><img src="images/dsl.png" alt="Yonsei Data Science Lab logo" loading="lazy"></div>
-            <div class="project-body">
-              <p class="project-period">Apr 2024 — Jun 2024</p>
-              <h3>Audio Sentiment Classification</h3>
-              <p>Developed a sub-500 MB voice emotion classifier with high-frequency feature augmentation.</p>
-              <p class="project-partners"><strong>Partners:</strong> WesomE, <a href="https://dslab-with.github.io/web/">Yonsei DSL</a></p>
-              <div class="tag-list"><span>Efficient ML</span></div>
-            </div>
-          </article>
         </div>
       </section>
 

@@ -6,10 +6,12 @@ The site intentionally remains dependency-free and deploys directly from static 
 
 ## Publication data
 
+Set `venueType` to `under-review`, `preprint`, `conference`, `journal`, or `workshop`. Use `under-review` for manuscripts not yet public on arXiv and `preprint` for unaccepted manuscripts available on arXiv. Accepted papers retain their `conference`, `journal`, or `workshop` type.
+
 To mark equal-contribution authors, add their exact names to `coFirstAuthors` in the publication file:
 
 ```js
 coFirstAuthors: ["First Author", "Second Author"],
 ```
 
-Marked names receive a superscript `*`, and the Publications heading shows an italicized `* Equal contribution` note.
+Marked names receive a superscript `*`. The legend below the publication filters explains that `*` indicates equal contribution.

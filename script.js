@@ -7,13 +7,6 @@ const PUBLICATION_LINKS = [
   ["dataset", "Dataset"],
 ];
 
-const PUBLICATION_TYPE_CODES = {
-  preprint: "P",
-  conference: "C",
-  workshop: "W",
-  journal: "J",
-};
-
 const NEWS_PREVIEW_COUNT = 6;
 
 function appendAuthors(container, authors, coFirstAuthors = []) {
@@ -51,12 +44,7 @@ function createPublicationItem(publication) {
   const copy = document.createElement("div");
   copy.className = "publication-copy";
 
-  const heading = document.createElement("h4");
-  const label = document.createElement("span");
-  label.className = "publication-label";
-  label.textContent = `${publication.displayLabel} `;
-  heading.append(label);
-
+  const heading = document.createElement("h3");
   const titleUrl = publication.links.arxiv || publication.links.doi;
   if (titleUrl) {
     const titleLink = document.createElement("a");
@@ -69,24 +57,20 @@ function createPublicationItem(publication) {
 
   const authors = document.createElement("p");
   authors.className = "authors";
-  appendAuthors(authors, publication.authors, publication.coFirstAuthors);
+  appendAuthors(
+    authors,
+    publication.authors,
+    publication.coFirstAuthors
+  );
 
   const venue = document.createElement("p");
   venue.className = "venue";
-  venue.textContent = `${publication.venue}, ${publication.releaseDate.slice(0, 4)}`;
+  const venueName = publication.venueLabel || publication.venue;
+  venue.textContent = `${venueName} · ${publication.releaseDate.slice(0, 4)}`;
 
-  const actions = document.createElement("div");
-  actions.className = "publication-actions";
-
-  if (publication.abstract) {
-    const details = document.createElement("details");
-    const summary = document.createElement("summary");
-    const abstract = document.createElement("p");
-    summary.textContent = "ABS";
-    abstract.textContent = publication.abstract;
-    details.append(summary, abstract);
-    actions.append(details);
-  }
+  const metadata = document.createElement("div");
+  metadata.className = "publication-meta";
+  metadata.append(venue);
 
   PUBLICATION_LINKS.forEach(([key, label]) => {
     const url = publication.links[key];
@@ -95,78 +79,46 @@ function createPublicationItem(publication) {
     const link = document.createElement("a");
     link.href = url;
     link.textContent = label;
-    actions.append(link);
+    metadata.append(link);
   });
 
-  copy.append(heading, authors, venue, actions);
+  copy.append(heading, authors, metadata);
   article.append(copy);
   return article;
 }
 
-function addPublicationLabels(items) {
-  const typeCounts = new Map();
-
-  return [...items]
-    .sort(
-      (a, b) =>
-        a.releaseDate.localeCompare(b.releaseDate) || a.sourceIndex - b.sourceIndex
-    )
-    .map((publication) => {
-      const typeCode = PUBLICATION_TYPE_CODES[publication.venueType] || "O";
-      const nextNumber = (typeCounts.get(typeCode) || 0) + 1;
-      typeCounts.set(typeCode, nextNumber);
-
-      return {
-        ...publication,
-        displayLabel: `[${typeCode}${nextNumber}]`,
-      };
-    });
-}
-
-function renderPublications() {
+function renderPublications(venueType = "all") {
   const list = document.querySelector("#publication-list");
-  const coFirstNote = document.querySelector("#co-first-note");
   if (!list) return;
 
-  const sorted = addPublicationLabels(
-    publications
-      .filter(
-        (publication) =>
-          typeof publication.releaseDate === "string" && publication.releaseDate.trim()
-      )
-      .map((publication, sourceIndex) => ({ ...publication, sourceIndex }))
-  )
+  const allPublications = publications
+    .filter(
+      (publication) =>
+        typeof publication.releaseDate === "string" && publication.releaseDate.trim()
+    )
+    .map((publication, sourceIndex) => ({ ...publication, sourceIndex }))
     .sort(
       (a, b) =>
         b.releaseDate.localeCompare(a.releaseDate) || a.sourceIndex - b.sourceIndex
     );
 
-  if (coFirstNote) {
-    coFirstNote.hidden = !sorted.some(
-      (publication) =>
-        Array.isArray(publication.coFirstAuthors) &&
-        publication.coFirstAuthors.some((author) => publication.authors.includes(author))
-    );
-  }
+  const sorted = venueType === "all"
+    ? allPublications
+    : allPublications.filter((publication) => publication.venueType === venueType);
 
   const fragment = document.createDocumentFragment();
-  let activeYear = null;
-  let yearGroup = null;
+
+  if (sorted.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "publications-empty";
+    empty.textContent = venueType === "all"
+      ? "No publications to display."
+      : `No ${venueType.replaceAll("-", " ")} publications to display.`;
+    fragment.append(empty);
+  }
 
   sorted.forEach((publication) => {
-    const year = publication.releaseDate.slice(0, 4);
-    if (year !== activeYear) {
-      activeYear = year;
-      yearGroup = document.createElement("div");
-      yearGroup.className = "publication-year";
-
-      const yearHeading = document.createElement("h3");
-      yearHeading.textContent = year;
-      yearGroup.append(yearHeading);
-      fragment.append(yearGroup);
-    }
-
-    yearGroup.append(createPublicationItem(publication));
+    fragment.append(createPublicationItem(publication));
   });
 
   list.replaceChildren(fragment);
@@ -174,6 +126,17 @@ function renderPublications() {
 
 (() => {
   renderPublications();
+
+  const publicationFilters = document.querySelector(".publication-filters");
+  publicationFilters?.addEventListener("click", (event) => {
+    const selected = event.target.closest("button[data-publication-type]");
+    if (!selected || !publicationFilters.contains(selected)) return;
+
+    publicationFilters.querySelectorAll("button").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button === selected));
+    });
+    renderPublications(selected.dataset.publicationType);
+  });
 
   const menuToggle = document.querySelector(".menu-toggle");
   const siteMenu = document.querySelector(".site-menu");

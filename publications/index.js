@@ -7,5 +7,6 @@ import mosaic from "./Mosaic.js";
 import fpnac from "./FP-NAC.js"
 import ta from "./TA.js"
 import envc from "./ENVC.js"
+import vespa from "./VESPA.js"
 
-export default [haeRae, csat, comoe, picm, ctf, mosaic, fpnac, ta, envc];
+export default [haeRae, csat, comoe, picm, ctf, mosaic, fpnac, ta, envc, vespa];
