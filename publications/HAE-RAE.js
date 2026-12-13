@@ -10,7 +10,7 @@ export default {
     "Suwan Kim",
     "Huiseo Kim",
     "Jaecheol Lee",
-    "Je Won Yeom",
+    "Jewon Yeom",
     "Jihyu Jung",
     "Jungwoo Kim",
     "Songseong Kim",
